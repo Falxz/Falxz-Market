@@ -1,0 +1,40 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: falxz-market-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - falxz_market_data:/var/lib/postgresql/data
+    networks:
+      - falxz_market_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: falxz-market-api
+    restart: unless-stopped
+    environment:
+        DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}"
+        JWT_SECRET_KEY: "${JWT_SECRET_KEY}"
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - falxz_market_network
+
+volumes:
+  falxz_market_data:
+
+networks:
+  falxz_market_network:
+    driver: bridge
