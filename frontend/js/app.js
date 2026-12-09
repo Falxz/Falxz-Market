@@ -1,6 +1,6 @@
 // FALXZ MARKET - Frontend API & Authentication
 
-const API_BASE = "https://sentences-sensitive-outdoors-dean.trycloudflare.com";
+const API_BASE = "https://lined-acdbentity-his-influences.trycloudflare.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
