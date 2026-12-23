@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const KEY='n9visora_pos_data_v2'; const OLD='n9visora_pos_data_v1';
+const AUTH_SCOPE=window.N9_AUTH_USER?.id ? String(window.N9_AUTH_USER.id).replace(/[^a-zA-Z0-9_-]/g,'') : 'local'; const KEY='n9visora_pos_data_v3_'+AUTH_SCOPE; const OLD=AUTH_SCOPE==='local'?'n9visora_pos_data_v2':'n9visora_pos_data_v1_'+AUTH_SCOPE;
 const money=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
 const dateFmt=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
 const dayKey=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
