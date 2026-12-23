@@ -46,3 +46,7 @@ Import repository with root as project root. No build step needed. `vercel.json`
 - POS data remains in browser `localStorage`; no cloud synchronization, server-side checkout RPC, staff account invitation screen, or full role-based UI hiding yet.
 - QRIS confirmation is manual, not bank/payment-gateway verification.
 - Browser smoke test does not replace real project auth/RLS testing.
+
+## Fix for login staying in LOCAL MODE (v3.1)
+This build includes the public Supabase URL and publishable key supplied during setup in `supabase-config.js`. `auth-boot.js` now fails closed: if config is absent/invalid, it displays a configuration warning instead of silently opening LOCAL MODE. Ensure Vercel Root Directory points at the folder containing `index.html`, `supabase-config.js`, and `auth-boot.js`; after committing trigger a production redeploy and hard-refresh.
+Important: POS data still uses browser-local storage after auth; cloud database sync and end-to-end role authorization are not implemented in this build. Do not treat it as production secure until database schema/RLS and data syncing are completed and tested.

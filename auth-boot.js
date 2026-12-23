@@ -13,7 +13,11 @@ function localMode(){
 }
 function showMsg(msg){const el=document.getElementById('authMessage'); if(el) el.textContent=msg;}
 if(!configured){
-  localMode();
+  // Fail closed: do not silently bypass auth into LOCAL MODE in production.
+  shell.style.display='none';
+  authScreen.hidden=false;
+  const card = authScreen.querySelector('.auth-card');
+  card.innerHTML = `<div class="auth-brand"><div class="brandmark">N9</div><div><strong>N9VISORA</strong><small>SECURE POS ACCESS</small></div></div><h1>Konfigurasi Supabase belum terbaca</h1><p class="auth-sub">Login belum dapat diaktifkan. Pastikan file supabase-config.js di root deployment berisi Project URL dan Publishable key yang benar, lalu deploy ulang.</p><p class="auth-message" role="status">Mode lokal dinonaktifkan agar aplikasi tidak melewati autentikasi.</p>`;
 } else {
   shell.style.display='none'; authScreen.hidden=false;
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
