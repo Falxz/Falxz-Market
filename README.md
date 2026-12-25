@@ -1,5 +1,7 @@
 # N9VISORA POS — Rebuild v3 (Auth & security foundation)
 
+> v4: shift kasir, batal transaksi, diskon produk, scan barcode, Mode Kasir (PIN), riwayat aktivitas, periode laporan, foto struk (features.js). Data masih tersimpan di browser.
+
 Dark, responsive retail POS frontend built with HTML/CSS/JavaScript. This package evolves the supplied rebuild v2 and adds an optional Supabase Auth entry gate, per-account browser-local data namespace, and role-aware RLS hardening SQL.
 
 ## Included frontend functionality
